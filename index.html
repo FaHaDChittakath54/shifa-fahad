@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="en">
+
+  <head>
+    <meta charset="UTF-8">
+    <title>Untitled</title>
+    
+
+  </head>
+    
+  <body>
+  <!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Fahad ❤️ Shifa Chat</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+      font-family: Arial, sans-serif;
+    }
+
+    body {
+      background: linear-gradient(135deg, #ff4d88, #7b2ff7);
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow: hidden;
+    }
+
+    .container {
+      width: 95%;
+      max-width: 1000px;
+      height: 90vh;
+      background: rgba(255,255,255,0.12);
+      backdrop-filter: blur(12px);
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      box-shadow: 0 0 25px rgba(0,0,0,0.3);
+    }
+
+    .login-box {
+      width: 100%;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      color: white;
+      gap: 15px;
+    }
+
+    .login-box h1 {
+      font-size: 40px;
+    }
+
+    .login-box input {
+      width: 300px;
+      padding: 12px;
+      border-radius: 10px;
+      border: none;
+      outline: none;
+      font-size: 16px;
+    }
+
+    .login-box button {
+      padding: 12px 30px;
+      border: none;
+      border-radius: 10px;
+      background: #ff0066;
+      color: white;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .login-box button:hover {
+      background: #ff3385;
+    }
+
+    .chat-app {
+      display: none;
+      width: 100%;
+      height: 100%;
+    }
+
+    .sidebar {
+      width: 30%;
+      background: rgba(255,255,255,0.15);
+      color: white;
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .profile {
+      text-align: center;
+    }
+
+    .profile img {
+      width: 100px;
+      height: 100px;
+      border-radius: 50%;
+      object-fit: cover;
+      border: 4px solid white;
+    }
+
+    .profile h2 {
+      margin-top: 10px;
+    }
+
+    .online {
+      color: #00ff99;
+      font-size: 14px;
+    }
+
+    .features {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .features button {
+      padding: 10px;
+      border: none;
+      border-radius: 10px;
+      background: rgba(255,255,255,0.2);
+      color: white;
+      cursor: pointer;
+    }
+
+    .chat-section {
+      width: 70%;
+      display: flex;
+      flex-direction: column;
+      background: rgba(255,255,255,0.08);
+    }
+
+    .chat-header {
+      padding: 15px;
+      color: white;
+      background: rgba(0,0,0,0.15);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 15px;
+    }
+
+    .message {
+      max-width: 70%;
+      padding: 12px;
+      border-radius: 15px;
+      color: white;
+      word-wrap: break-word;
+    }
+
+    .sent {
+      align-self: flex-end;
+      background: #ff0066;
+    }
+
+    .received {
+      align-self: flex-start;
+      background: #7b2ff7;
+    }
+
+    .chat-input {
+      padding: 15px;
+      display: flex;
+      gap: 10px;
+      background: rgba(0,0,0,0.1);
+    }
+
+    .chat-input input {
+      flex: 1;
+      padding: 12px;
+      border: none;
+      border-radius: 10px;
+      outline: none;
+    }
+
+    .chat-input button {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 10px;
+      background: #ff0066;
+      color: white;
+      cursor: pointer;
+    }
+
+    .media-preview img,
+    .media-preview video {
+      width: 200px;
+      border-radius: 10px;
+      margin-top: 10px;
+    }
+
+    audio {
+      width: 100%;
+      margin-top: 10px;
+    }
+
+    .heart {
+      position: absolute;
+      color: white;
+      animation: float 5s linear infinite;
+      opacity: 0.7;
+    }
+
+    @keyframes float {
+      from {
+        transform: translateY(100vh) scale(1);
+      }
+      to {
+        transform: translateY(-100vh) scale(2);
+      }
+    }
+
+    @media(max-width: 768px) {
+      .container {
+        flex-direction: column;
+      }
+
+      .sidebar,
+      .chat-section {
+        width: 100%;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<div class="login-box" id="loginBox">
+  <h1>Fahad ❤️ Shifa</h1>
+  <input type="text" id="username" placeholder="Username">
+  <input type="password" id="password" placeholder="Password">
+  <button onclick="login()">Login</button>
+</div>
+
+<div class="container chat-app" id="chatApp">
+
+  <div class="sidebar">
+    <div class="profile">
+      <img id="profileImage" src="https://i.imgur.com/8Km9tLL.jpg">
+      <h2 id="profileName">Fahad</h2>
+      <p class="online">● Online</p>
+    </div>
+
+    <div class="features">
+      <button onclick="startVoiceCall()">📞 Voice Call</button>
+      <button onclick="startVideoCall()">🎥 Video Call</button>
+      <button onclick="changeVoice()">🎙 Girl Voice Effect</button>
+      <button onclick="toggleTheme()">🌙 Dark Mode</button>
+      <button onclick="logout()">🚪 Logout</button>
+    </div>
+  </div>
+
+  <div class="chat-section">
+
+    <div class="chat-header">
+      <h2>Private Love Chat 💕</h2>
+      <span id="typing"></span>
+    </div>
+
+    <div class="messages" id="messages"></div>
+
+    <div class="chat-input">
+      <input type="text" id="messageInput" placeholder="Type your message... ❤️" onkeyup="typingStatus()">
+
+      <input type="file" id="mediaInput" hidden onchange="sendMedia(event)">
+
+      <button onclick="sendMessage()">Send</button>
+      <button onclick="document.getElementById('mediaInput').click()">📎</button>
+      <button onclick="recordVoice()">🎤</button>
+      <button onclick="addEmoji()">😊</button>
+    </div>
+
+  </div>
+</div>
+
+<script>
+
+  let currentUser = "";
+  let mediaRecorder;
+  let audioChunks = [];
+
+  function login() {
+    const username = document.getElementById('username').value;
+    const password = document.getElementById('password').value;
+
+    if ((username === 'fahad' && password === '1234') ||
+        (username === 'shifa' && password === '1234')) {
+
+      currentUser = username;
+
+      localStorage.setItem('chatUser', username);
+
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('chatApp').style.display = 'flex';
+
+      document.getElementById('profileName').innerText = username;
+
+      loadMessages();
+
+    } else {
+      alert('Wrong username or password');
+    }
+  }
+
+  function logout() {
+    localStorage.removeItem('chatUser');
+    location.reload();
+  }
+
+  function sendMessage() {
+    const input = document.getElementById('messageInput');
+
+    if (input.value.trim() === '') return;
+
+    const messageData = {
+      user: currentUser,
+      text: input.value,
+      type: 'text'
+    };
+
+    saveMessage(messageData);
+    displayMessage(messageData);
+
+    input.value = '';
+  }
+
+  function displayMessage(data) {
+    const messages = document.getElementById('messages');
+
+    const div = document.createElement('div');
+    div.classList.add('message');
+
+    if (data.user === currentUser) {
+      div.classList.add('sent');
+    } else {
+      div.classList.add('received');
+    }
+
+    if (data.type === 'text') {
+      div.innerHTML = `<strong>${data.user}</strong><br>${data.text}`;
+    }
+
+    if (data.type === 'image') {
+      div.innerHTML = `
+        <strong>${data.user}</strong><br>
+        <div class="media-preview">
+          <img src="${data.url}">
+        </div>`;
+    }
+
+    if (data.type === 'video') {
+      div.innerHTML = `
+        <strong>${data.user}</strong><br>
+        <div class="media-preview">
+          <video controls src="${data.url}"></video>
+        </div>`;
+    }
+
+    if (data.type === 'audio') {
+      div.innerHTML = `
+        <strong>${data.user}</strong><br>
+        <audio controls src="${data.url}"></audio>`;
+    }
+
+    messages.appendChild(div);
+    messages.scrollTop = messages.scrollHeight;
+  }
+
+  function saveMessage(data) {
+    let chats = JSON.parse(localStorage.getItem('loveChats')) || [];
+    chats.push(data);
+    localStorage.setItem('loveChats', JSON.stringify(chats));
+  }
+
+  function loadMessages() {
+    let chats = JSON.parse(localStorage.getItem('loveChats')) || [];
+    chats.forEach(displayMessage);
+  }
+
+  function sendMedia(event) {
+    const file = event.target.files[0];
+    const reader = new FileReader();
+
+    reader.onload = function(e) {
+      let type = 'image';
+
+      if (file.type.includes('video')) {
+        type = 'video';
+      }
+
+      const data = {
+        user: currentUser,
+        type: type,
+        url: e.target.result
+      };
+
+      saveMessage(data);
+      displayMessage(data);
+    }
+
+    reader.readAsDataURL(file);
+  }
+
+  async function recordVoice() {
+
+    if (!mediaRecorder || mediaRecorder.state === 'inactive') {
+
+      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+
+      mediaRecorder = new MediaRecorder(stream);
+      audioChunks = [];
+
+      mediaRecorder.ondataavailable = e => {
+        audioChunks.push(e.data);
+      };
+
+      mediaRecorder.onstop = () => {
+
+        const audioBlob = new Blob(audioChunks, { type: 'audio/mp3' });
+        const audioUrl = URL.createObjectURL(audioBlob);
+
+        const data = {
+          user: currentUser,
+          type: 'audio',
+          url: audioUrl
+        };
+
+        saveMessage(data);
+        displayMessage(data);
+      };
+
+      mediaRecorder.start();
+      alert('Recording started');
+
+    } else {
+      mediaRecorder.stop();
+      alert('Voice message sent');
+    }
+  }
+
+  function startVoiceCall() {
+    alert('📞 Voice Calling Feature Connected');
+  }
+
+  function startVideoCall() {
+    alert('🎥 Video Calling Feature Connected');
+  }
+
+  function changeVoice() {
+    alert('🎙 Girl Voice Effect Enabled');
+  }
+
+  function addEmoji() {
+    document.getElementById('messageInput').value += ' ❤️😊💕';
+  }
+
+  function typingStatus() {
+    document.getElementById('typing').innerText = 'Typing...';
+
+    setTimeout(() => {
+      document.getElementById('typing').innerText = '';
+    }, 1000);
+  }
+
+  function toggleTheme() {
+    document.body.style.background = 'black';
+  }
+
+  function floatingHearts() {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤️';
+
+    heart.style.left = Math.random() * 100 + 'vw';
+    heart.style.fontSize = Math.random() * 20 + 20 + 'px';
+
+    document.body.appendChild(heart);
+
+    setTimeout(() => {
+      heart.remove();
+    }, 5000);
+  }
+
+  setInterval(floatingHearts, 500);
+
+  window.onload = () => {
+    const savedUser = localStorage.getItem('chatUser');
+
+    if (savedUser) {
+      currentUser = savedUser;
+
+      document.getElementById('loginBox').style.display = 'none';
+      document.getElementById('chatApp').style.display = 'flex';
+
+      document.getElementById('profileName').innerText = savedUser;
+
+      loadMessages();
+    }
+  }
+
+</script>
+
+</body>
+</html>
+    
+  </body>
+  
+</html>
